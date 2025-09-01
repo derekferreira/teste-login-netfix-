@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Netflix Login Clone</title>
+<style>
+:root { --panel: rgba(0,0,0,.75); --field: #333; --muted: #b3b3b3; --accent: #e50914; }
+* { box-sizing: border-box; margin:0; padding:0; font-family:Arial, Helvetica, sans-serif; }
+html, body { height:100%; }
+body { background: url("https://i.pinimg.com/736x/77/3f/d9/773fd9acf752ede0ff53fc860e739f18.jpg") no-repeat center center/cover; display:flex; justify-content:center; align-items:center; min-height:100vh; color:#fff; position:relative; }
+body::before{ content:""; position:absolute; inset:0; background: rgba(0,0,0,.65); z-index:0; }
+.login-card{ position:relative; width:380px; background:var(--panel); border-radius:6px; padding:60px 40px 40px; box-shadow:0 0 40px rgba(0,0,0,.7); z-index:1; display:flex; flex-direction:column; align-items:center;}
+h1 { font-size:32px; margin-bottom:30px; font-weight:700; }
+.field{ margin-top:16px; width:100%; }
+.input{ width:100%; background:var(--field); border:1px solid transparent; color:#fff; padding:14px 16px; border-radius:4px; font-size:16px; outline:none;}
+.input::placeholder{ color:#8c8c8c; }
+.input:focus{ border-color:#555; }
+.btn{ margin-top:22px; width:100%; padding:14px 16px; font-size:18px; background:var(--accent); color:#fff; border:0; border-radius:4px; cursor:pointer; transition: background 0.3s; }
+.btn:hover{ background:#f6121d; }
+.row{ margin-top:14px; display:flex; justify-content:space-between; align-items:center; width:100%; color:var(--muted); font-size:14px; }
+.row a{ color:var(--muted); text-decoration:none;}
+.row a:hover{ text-decoration:underline;}
+.facebook{ margin-top:20px; display:flex; align-items:center; gap:10px; color:var(--muted); font-size:14px; opacity:.95; }
+.facebook .fb{ width:20px; height:20px; border-radius:2px; background:#1877f2; display:inline-block; }
+.signup{ margin-top:20px; color:#737373; font-size:16px; text-align:center; }
+.signup a{ color:#fff; text-decoration:none;}
+.signup a:hover{ text-decoration:underline;}
+.brand{ position:fixed; left:24px; top:18px; z-index:1; font-size:28px; font-weight:800; letter-spacing:1px; color:#e50914; text-shadow:0 0 18px rgba(0,0,0,.6);}
+</style>
+</head>
+<body>
+<div class="brand">NETFLIX</div>
+<div class="login-card">
+<h1>Sign In</h1>
+<div class="field">
+<input class="input" id="email" type="text" placeholder="Email or phone number" autocomplete="username"/>
+</div>
+<div class="field">
+<input class="input" id="password" type="password" placeholder="Password" autocomplete="current-password"/>
+</div>
+<button class="btn" id="btnSignIn">Sign In</button>
+<div class="row">
+<label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+<input type="checkbox" id="remember" style="accent-color:#737373"> Remember me
+</label>
+<a href="#">Need help?</a>
+</div>
+<div class="facebook">
+<span class="fb"></span>
+<span>Login with Facebook</span>
+</div>
+<div class="signup">
+New to Netflix? <a href="#">Sign up now.</a>
+</div>
+</div>
+<script>
+document.getElementById("btnSignIn").addEventListener("click", function(){
+const email=document.getElementById("email").value.trim();
+const pass=document.getElementById("password").value.trim();
+if(!email||!pass){ alert("Please fill in email/phone and password."); return; }
+alert("Demo only: sign in OK!");
+});
+</script>
+</body>
+</html>
